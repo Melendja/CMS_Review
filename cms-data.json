@@ -1,0 +1,204 @@
+{
+  "cms_systems": [
+    {
+      "name": "WordPress",
+      "support": "Open Source, Supported by most hosting companies",
+      "technology": "PHP/MySQL",
+      "capabilities": [
+        "Supports themes (over 11,000 free themes)",
+        "Extensive plugin ecosystem (60,000+ plugins)",
+        "Public REST API",
+        "Built-in blogging functionality",
+        "User management system",
+        "SEO friendly with plugins like Yoast"
+      ],
+      "limitations": [
+        "Security vulnerabilities through plugins",
+        "Requires regular updates for core and plugins",
+        "Performance issues with too many plugins",
+        "Can become slow on high-traffic sites without optimization"
+      ],
+      "example_site": "https://wordpress.org/",
+      "sources": {
+        "technology": "https://wordpress.org/about/requirements/",
+        "capabilities": "https://wordpress.org/plugins/",
+        "limitations": "https://www.searchenginejournal.com/wordpress-security/"
+      }
+    },
+    {
+      "name": "Drupal",
+      "support": "Open Source, Community-driven, Enterprise-focused",
+      "technology": "PHP/MySQL (LAMP stack: Linux, Apache, MySQL, PHP)",
+      "capabilities": [
+        "Highly customizable with modular architecture",
+        "Advanced user access control (ACL)",
+        "Excellent for complex, large-scale websites",
+        "Strong security features",
+        "Multilingual support (100+ languages)",
+        "Enterprise-grade scalability",
+        "50,000+ modules available"
+      ],
+      "limitations": [
+        "Steep learning curve for beginners",
+        "Requires technical expertise and developer support",
+        "Time-consuming manual updates",
+        "Complex module management",
+        "Higher maintenance costs",
+        "Less intuitive interface than competitors"
+      ],
+      "example_site": "https://www.drupal.org/",
+      "sources": {
+        "technology": "https://www.drupal.org/docs/user_guide/en/understanding-drupal.html",
+        "capabilities": "https://www.drupalforge.org/blog/a-day-in-the-life-of-a-sysadmin-how-devpanel-saves-time-and-money-on-aws",
+        "limitations": "https://www.techtarget.com/searchcontentmanagement/tip/The-pros-and-cons-of-Drupal"
+      }
+    },
+    {
+      "name": "Joomla",
+      "support": "Open Source, Managed by Open Source Matters Inc.",
+      "technology": "PHP/MySQL or PostgreSQL (LAMP stack)",
+      "capabilities": [
+        "Built-in multilingual support (70+ languages)",
+        "Advanced Access Control List (ACL)",
+        "8,000+ extensions available",
+        "User-friendly content management",
+        "Built-in SEO features",
+        "Flexible template system",
+        "WYSIWYG editor included"
+      ],
+      "limitations": [
+        "Smaller extension library than WordPress",
+        "Extension compatibility issues during updates",
+        "Performance issues with multiple modules",
+        "Limited scalability for very large sites",
+        "Steeper learning curve than WordPress",
+        "No free hosting available"
+      ],
+      "example_site": "https://www.joomla.org/",
+      "sources": {
+        "technology": "https://www.joomla.org/about-joomla.html",
+        "capabilities": "https://www.joomla.org/core-features.html",
+        "limitations": "https://www.chillybin.co/what-is-joomla/"
+      }
+    },
+    {
+      "name": "Wix",
+      "support": "Proprietary platform by Wix.com (SaaS)",
+      "technology": "Cloud-based, Proprietary technology stack",
+      "capabilities": [
+        "Drag-and-drop website builder",
+        "500+ pre-designed templates",
+        "Built-in hosting and security",
+        "Mobile-responsive designs",
+        "App marketplace for extensions",
+        "eCommerce functionality",
+        "AI-powered website creation"
+      ],
+      "limitations": [
+        "Cannot switch templates after site is live",
+        "Limited customization compared to open-source CMS",
+        "Vendor lock-in (difficult to migrate away)",
+        "Monthly subscription costs",
+        "Limited control over hosting",
+        "Less flexibility for advanced users",
+        "CMS item limits on free and lower-tier plans"
+      ],
+      "example_site": "https://www.wix.com/",
+      "sources": {
+        "technology": "https://www.wix.com/studio/cms",
+        "capabilities": "https://www.wix.com/blog/website-builder-vs-cms",
+        "limitations": "https://www.rfdmsolutions.com/blog/wordpress-or-wix-choosing-a-cms"
+      }
+    },
+    {
+      "name": "Shopify",
+      "support": "Proprietary platform by Shopify Inc. (SaaS)",
+      "technology": "Ruby on Rails backend, Liquid templating, Cloud-based",
+      "capabilities": [
+        "Comprehensive eCommerce features",
+        "Built-in payment processing (Shopify Payments)",
+        "Inventory management",
+        "70+ free and premium themes",
+        "App ecosystem for extensions",
+        "Mobile responsive",
+        "24/7 customer support",
+        "Secure hosting with SSL"
+      ],
+      "limitations": [
+        "Primarily eCommerce-focused, limited content management",
+        "Transaction fees on non-Shopify payments",
+        "Monthly subscription costs",
+        "Limited customization without Liquid coding",
+        "Not ideal for content-heavy sites",
+        "Slow page speeds compared to other platforms",
+        "Vendor lock-in"
+      ],
+      "example_site": "https://www.shopify.com/",
+      "sources": {
+        "technology": "https://prismic.io/blog/shopify-cms",
+        "capabilities": "https://valasys.com/everything-to-know-about-shopify-cms/",
+        "limitations": "https://brandwell.ai/blog/understanding-shopify-as-a-cms/"
+      }
+    },
+    {
+      "name": "Ghost",
+      "support": "Open Source (MIT License), Ghost Foundation",
+      "technology": "Node.js/MySQL or SQLite (JavaScript stack)",
+      "capabilities": [
+        "Modern, minimalist interface",
+        "Built-in membership and subscription features",
+        "Native newsletter functionality",
+        "Fast performance",
+        "SEO-friendly out of the box",
+        "Markdown editor",
+        "RESTful API (headless CMS capability)",
+        "Customizable themes"
+      ],
+      "limitations": [
+        "Limited plugin ecosystem",
+        "No built-in eCommerce functionality",
+        "Single language per site (no native multilingual)",
+        "Steeper learning curve for non-technical users",
+        "Requires self-hosting or paid Ghost Pro plan",
+        "Less customization than WordPress",
+        "Smaller community than established platforms"
+      ],
+      "example_site": "https://ghost.org/",
+      "sources": {
+        "technology": "https://ghost.org/docs/jamstack/",
+        "capabilities": "https://ghost.org/resources/creator-tech-stack/",
+        "limitations": "https://dev.to/sewas87/ghost-is-an-open-source-cms-built-on-a-modern-nodejs-technology-stack-55op"
+      }
+    },
+    {
+      "name": "Strapi",
+      "support": "Open Source, Strapi Solutions (Commercial support available)",
+      "technology": "Node.js/JavaScript, Multiple databases (PostgreSQL, MySQL, SQLite, MongoDB)",
+      "capabilities": [
+        "Headless CMS architecture",
+        "RESTful and GraphQL APIs",
+        "Customizable content types",
+        "Role-based access control",
+        "Plugin system for extensions",
+        "Self-hosted with full data control",
+        "Works with any frontend framework (React, Vue, Angular)",
+        "Intuitive admin panel"
+      ],
+      "limitations": [
+        "Requires more development resources than traditional CMS",
+        "No built-in frontend (headless only)",
+        "Smaller community than WordPress or Drupal",
+        "Higher initial development time",
+        "Requires technical expertise",
+        "Self-hosting requires server management",
+        "Limited out-of-the-box features"
+      ],
+      "example_site": "https://strapi.io/",
+      "sources": {
+        "technology": "https://strapi.io/blog/10-reasons-headless-cms",
+        "capabilities": "https://www.lemonhive.com/technologies/strapi",
+        "limitations": "https://dev.to/abir777/my-experience-with-a-headless-cms-strapi-3j9o"
+      }
+    }
+  ]
+}

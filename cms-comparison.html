@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Management Systems Comparison</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .table-container {
+            padding: 30px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: top;
+        }
+
+        tbody tr {
+            transition: background-color 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .cms-name {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .tech-stack {
+            color: #555;
+            font-family: 'Courier New', monospace;
+            background: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+
+        .capabilities li {
+            color: #2e7d32;
+        }
+
+        .capabilities li:before {
+            content: "✓ ";
+            font-weight: bold;
+            color: #4caf50;
+        }
+
+        .limitations li {
+            color: #c62828;
+        }
+
+        .limitations li:before {
+            content: "✗ ";
+            font-weight: bold;
+            color: #f44336;
+        }
+
+        .example-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .example-link:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .sources {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-left: 3px solid #667eea;
+            font-size: 0.85em;
+        }
+
+        .sources a {
+            color: #667eea;
+            text-decoration: none;
+            display: block;
+            margin: 3px 0;
+            word-break: break-all;
+        }
+
+        .sources a:hover {
+            text-decoration: underline;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2em;
+            color: #667eea;
+        }
+
+        .error {
+            text-align: center;
+            padding: 50px;
+            color: #c62828;
+            font-size: 1.1em;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .subtitle {
+                font-size: 0.9em;
+            }
+
+            th, td {
+                padding: 10px;
+                font-size: 0.85em;
+            }
+
+            .table-container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Content Management Systems Comparison</h1>
+            <p class="subtitle">A comprehensive analysis of popular CMS platforms</p>
+        </header>
+
+        <div class="table-container">
+            <div id="loading" class="loading">Loading CMS data...</div>
+            <div id="error" class="error" style="display: none;"></div>
+            <table id="cms-table" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>System</th>
+                        <th>Produced/Sold by</th>
+                        <th>Technology Base</th>
+                        <th>Major Capabilities</th>
+                        <th>Major Limitations</th>
+                        <th>Example Site</th>
+                    </tr>
+                </thead>
+                <tbody id="cms-tbody">
+                    <!-- Table rows will be dynamically inserted here -->
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 CMS Comparison Project | Data sourced from official documentation and industry research</p>
+        </footer>
+    </div>
+
+    <script>
+        // Function to fetch and display CMS data
+        async function loadCMSData() {
+            try {
+                // Fetch the JSON data
+                const response = await fetch('cms-data.json');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Hide loading message
+                document.getElementById('loading').style.display = 'none';
+                
+                // Show table
+                document.getElementById('cms-table').style.display = 'table';
+                
+                // Get tbody element
+                const tbody = document.getElementById('cms-tbody');
+                
+                // Loop through CMS systems and create table rows
+                data.cms_systems.forEach(cms => {
+                    const row = document.createElement('tr');
+                    
+                    // System Name
+                    const nameCell = document.createElement('td');
+                    nameCell.innerHTML = `<div class="cms-name">${cms.name}</div>`;
+                    row.appendChild(nameCell);
+                    
+                    // Support/Producer
+                    const supportCell = document.createElement('td');
+                    supportCell.textContent = cms.support;
+                    row.appendChild(supportCell);
+                    
+                    // Technology Base
+                    const techCell = document.createElement('td');
+                    techCell.innerHTML = `<span class="tech-stack">${cms.technology}</span>`;
+                    row.appendChild(techCell);
+                    
+                    // Capabilities
+                    const capCell = document.createElement('td');
+                    const capList = document.createElement('ul');
+                    capList.className = 'capabilities';
+                    cms.capabilities.forEach(capability => {
+                        const li = document.createElement('li');
+                        li.textContent = capability;
+                        capList.appendChild(li);
+                    });
+                    capCell.appendChild(capList);
+                    
+                    // Add sources if available
+                    if (cms.sources && cms.sources.capabilities) {
+                        const sources = document.createElement('div');
+                        sources.className = 'sources';
+                        sources.innerHTML = `<strong>Source:</strong> <a href="${cms.sources.capabilities}" target="_blank">${cms.sources.capabilities}</a>`;
+                        capCell.appendChild(sources);
+                    }
+                    row.appendChild(capCell);
+                    
+                    // Limitations
+                    const limCell = document.createElement('td');
+                    const limList = document.createElement('ul');
+                    limList.className = 'limitations';
+                    cms.limitations.forEach(limitation => {
+                        const li = document.createElement('li');
+                        li.textContent = limitation;
+                        limList.appendChild(li);
+                    });
+                    limCell.appendChild(limList);
+                    
+                    // Add sources if available
+                    if (cms.sources && cms.sources.limitations) {
+                        const sources = document.createElement('div');
+                        sources.className = 'sources';
+                        sources.innerHTML = `<strong>Source:</strong> <a href="${cms.sources.limitations}" target="_blank">${cms.sources.limitations}</a>`;
+                        limCell.appendChild(sources);
+                    }
+                    row.appendChild(limCell);
+                    
+                    // Example Site
+                    const exampleCell = document.createElement('td');
+                    exampleCell.innerHTML = `<a href="${cms.example_site}" target="_blank" class="example-link">${cms.example_site}</a>`;
+                    row.appendChild(exampleCell);
+                    
+                    // Add row to tbody
+                    tbody.appendChild(row);
+                });
+                
+            } catch (error) {
+                console.error('Error loading CMS data:', error);
+                document.getElementById('loading').style.display = 'none';
+                const errorDiv = document.getElementById('error');
+                errorDiv.style.display = 'block';
+                errorDiv.textContent = `Error loading CMS data: ${error.message}. Please make sure the cms-data.json file is in the same directory as this HTML file.`;
+            }
+        }
+
+        // Load data when page loads
+        window.addEventListener('DOMContentLoaded', loadCMSData);
+    </script>
+</body>
+</html>
